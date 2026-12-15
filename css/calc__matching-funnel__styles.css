@@ -1,8 +1,9 @@
 /*
 File: css/calc__matching-funnel__styles.css
-Version: v6.3
+Version: v6.4
 Date: 2026-12-15
 Changelog:
+- Updated "What's most important to you in a therapist?" copy ([data-selector-element-id='7mckLQWDmEzZMB3Ls']): main paragraph to Ivy (--ivy-title-color, #16434a) and italicized note to Stone (--stone, #839794).
 - Changed "Select 3-5 specific challenges..." subtitle ([data-selector-element-id='kNoByCq4PhC6XRpb6']) from Peach to Stone (--stone, #839794).
 - Enforced 16px / 24px Poppins on .form_none-options-wrap label.cc__question-title ("I am not sure what I am looking for") to match sibling option cards.
 - Updated range slider value (.cc__range-question-value) to Poppins Regular, sentence case, with responsive font sizes (30px at min-width 1440px down to 16px on mobile portrait).
@@ -125,6 +126,14 @@ body {
 
 [data-selector-element-id='kNoByCq4PhC6XRpb6'] p,
 [data-selector-element-id='kNoByCq4PhC6XRpb6'] p em {
+  color: var(--stone, #839794) !important;
+}
+
+[data-selector-element-id='7mckLQWDmEzZMB3Ls'] p {
+  color: var(--ivy-title-color, #16434a) !important;
+}
+
+[data-selector-element-id='7mckLQWDmEzZMB3Ls'] p em {
   color: var(--stone, #839794) !important;
 }
 
