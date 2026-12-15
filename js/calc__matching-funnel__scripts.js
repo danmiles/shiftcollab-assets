@@ -1,8 +1,9 @@
 /**
  * File: js/calc__matching-funnel__scripts.js
- * Version: v5.5
+ * Version: v5.6
  * Date: 2026-12-15
  * Changelog:
+ * - Extended NEXT/PREVIOUS footer icon normalization to include the initial-step button ([data-selector-element-id="vRmc2iNqECKf3CrsA"]) and mobile footer buttons, unifying arrow_forward_ios and arrow_back_ios across all steps.
  * - Replaced literal trailing chevron character on the NEXT button ([data-selector-element-id="4QrXupMkZZFqbNLLA"]) with the native Material Symbols arrow_forward_ios icon.
  * - Enforced inline italic styling on the results profile prompt ([data-selector-element-id="2aG7NrmPhmZzoCJN5"] p) so injected ConvertCalculator styles cannot override it.
  * - Optimized fixFixedFooterContainment to eliminate forced layout recalculation thrashing.
@@ -243,23 +244,50 @@
   };
 
   const formatNextButtonIcon = () => {
-    const nextBtn = document.querySelector(
-      '[data-selector-element-id="4QrXupMkZZFqbNLLA"] .cc__button',
-    );
-    if (!nextBtn || nextBtn.querySelector('.material-symbols-outlined')) return;
+    const buttonConfigs = [
+      {
+        selector:
+          '[data-selector-element-id="vRmc2iNqECKf3CrsA"] .cc__button, [data-selector-element-id="4QrXupMkZZFqbNLLA"] .cc__button, [data-selector-element-id="EedredvPeFEYhQADW"] .cc__button',
+        glyph: 'arrow_forward_ios',
+        charPattern: /[›>]/,
+        trimPattern: /\s*[›>]\s*$/,
+        leading: false,
+      },
+      {
+        selector:
+          '[data-selector-element-id="73KXcMA4EKc8LnCGM"] .cc__button, [data-selector-element-id="8AeuzohKTtGfvNXki"] .cc__button',
+        glyph: 'arrow_back_ios',
+        charPattern: /[‹<]/,
+        trimPattern: /^\s*[‹<]\s*/,
+        leading: true,
+      },
+    ];
 
-    const labelWrap = nextBtn.firstElementChild || nextBtn;
-    Array.from(labelWrap.childNodes).forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE && /[›>]/.test(node.nodeValue)) {
-        node.nodeValue = node.nodeValue.replace(/\s*[›>]\s*$/, '');
-      }
+    buttonConfigs.forEach(({ selector, glyph, charPattern, trimPattern, leading }) => {
+      document.querySelectorAll(selector).forEach((btn) => {
+        const labelWrap = btn.firstElementChild || btn;
+        Array.from(labelWrap.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE && charPattern.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(trimPattern, '');
+          }
+        });
+
+        let icon = labelWrap.querySelector('.material-symbols-outlined');
+        if (!icon) {
+          icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined';
+          icon.setAttribute('aria-hidden', 'true');
+          if (leading) {
+            labelWrap.insertBefore(icon, labelWrap.firstChild);
+          } else {
+            labelWrap.appendChild(icon);
+          }
+        }
+        if (icon.textContent !== glyph) {
+          icon.textContent = glyph;
+        }
+      });
     });
-
-    const icon = document.createElement('span');
-    icon.className = 'material-symbols-outlined';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = 'arrow_forward_ios';
-    labelWrap.appendChild(icon);
   };
 
   // ==========================================================================
