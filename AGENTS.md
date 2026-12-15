@@ -1,9 +1,11 @@
 <!--
 Component / Artifact: Shift Collab - Assets Repository Master Instructions (AGENTS.md)
 Repository: shiftcollab-assets
-Version: v5.0
-Date: 2026-11-05
+Version: v5.1
+Date: 2026-12-15
 Changelog:
+- Added `webflow-global-setup/webflow-global-styles.css` as a gitignored read-only reference for Webflow layout/class lookups.
+- Documented active Webflow CSS design tokens (excluding deleted tokens) for direct `var(...)` consumption.
 - Tailored exclusively for shiftcollab-assets (ConvertCalculator CDN Engine deployed via Cloudflare Pages).
 - Locked target file scope to css/calc__matching-funnel__styles.css and js/calc__matching-funnel__scripts.js.
 - Codified ADHD Clinic (#adhd-clinic_form) ID-scoping rules and dark ivy theme protections.
@@ -26,6 +28,9 @@ All modifications in this repository MUST strictly target only these two core as
 2. **Unified Logic Engine:** `js/calc__matching-funnel__scripts.js`
 
 *Do NOT create secondary stylesheet duplicates, unprompted build folders, or random HTML embeds.*
+
+**Read-Only Webflow Reference (Local Only, Gitignored):**
+- `webflow-global-setup/webflow-global-styles.css` — Full unminified Webflow stylesheet (~36.8k lines). Never modify or read it in full; use targeted search (`rg` / `grep`) only when you need host container widths, breakpoints, or original Webflow class rules.
 
 ---
 
@@ -70,3 +75,14 @@ All modifications in this repository MUST strictly target only these two core as
    - ALL code, CSS rules, FormulaScript, JSON, regex, and code comments (`// ...`, `/* ... */`) **MUST BE 100% IN ENGLISH**.
 4. **Mandatory Artifact Versioning:**
    - Increment the file version header on every commit and update the `Changelog:` bullet points accurately.
+
+---
+
+## 4. WEBFLOW DESIGN TOKENS (READ-ONLY REFERENCE)
+
+Consume these active host tokens directly via `var(--token-name)` (never re-declare `:root` or use `<deleted|variable-...>` tokens):
+
+- **Core Colors:** `--ivy-title-color` (`#16434a`), `--dark-ivy-body-text-color` (`#0a1b1f`), `--light-ivy` (`#2f5b63`), `--hover-color` (`#16434a`), `--peach` (`#eea880`), `--sand` (`#b36e48`), `--light-peach-60` (`#f5cbb3`), `--light-peach-30` (`#fae5d9`), `--stone` (`#839794`), `--light-stone` (`#c3cdcb`), `--cloud` (`#e7e6e1`), `--light-cloud` (`#f2f2f1`), `--white-smoke` (`whitesmoke`), `--pure-white` (`white`)
+- **Clinics Colors:** `--_clinics---brand-color` (`#214349`), `--_clinics---accent-color` (`#e5ab86`), `--_clinics---adhd-main` (`#ada2d0`), `--_clinics---adhd-second` (`#ada2d04d`)
+- **Typography:** `--body-font` (`Poppins, Arial, sans-serif`), `--title-font` (`'Cormorant Garamond', Georgia, sans-serif`), `--accent-title-font` (`'Cormorant Garamond Italic', Georgia, sans-serif`), `--_clinics---clinic-heading-font` (`Coax, 'Times New Roman', sans-serif`)
+- **Radii:** `--boeder-radius` (`20px`), `--boeder-radius-buttons` (`30px`), `--_clinics---clinics-border-radius` (`40px`) *(note upstream `boeder` spelling in Webflow)*
