@@ -1,8 +1,9 @@
 /*
 File: css/calc__matching-funnel__styles.css
-Version: v6.1
+Version: v6.2
 Date: 2026-12-15
 Changelog:
+- Enforced 16px / 24px Poppins on .form_none-options-wrap label.cc__question-title ("I am not sure what I am looking for") to match sibling option cards.
 - Updated range slider value (.cc__range-question-value) to Poppins Regular, sentence case, with responsive font sizes (30px at min-width 1440px down to 16px on mobile portrait).
 - Expanded mobile portrait (max-width: 479px) in-flow footer padding to 16px vertical breathing room.
 - Increased margin-top to 24px for clear visual separation between questions and footer controls.
@@ -224,6 +225,13 @@ h4.cc__range-question-value {
   font-size: 16px;
   line-height: 24px;
   font-weight: 300;
+}
+
+.cc__checkbox-question-wrapper.form_none-options-wrap label.cc__question-title,
+[data-selector-element-id='aknLaX2ag9syejZXA'] label.cc__question-title {
+  font-size: 16px !important;
+  line-height: 24px !important;
+  font-weight: 300 !important;
 }
 
 .cc__checkbox-question-wrapper {
