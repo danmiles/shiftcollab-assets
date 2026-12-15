@@ -1,8 +1,9 @@
 /*
 File: css/calc__matching-funnel__styles.css
-Version: v6.2
+Version: v6.3
 Date: 2026-12-15
 Changelog:
+- Changed "Select 3-5 specific challenges..." subtitle ([data-selector-element-id='kNoByCq4PhC6XRpb6']) from Peach to Stone (--stone, #839794).
 - Enforced 16px / 24px Poppins on .form_none-options-wrap label.cc__question-title ("I am not sure what I am looking for") to match sibling option cards.
 - Updated range slider value (.cc__range-question-value) to Poppins Regular, sentence case, with responsive font sizes (30px at min-width 1440px down to 16px on mobile portrait).
 - Expanded mobile portrait (max-width: 479px) in-flow footer padding to 16px vertical breathing room.
@@ -120,6 +121,11 @@ body {
   font-size: 1em !important;
   line-height: inherit !important;
   color: var(--peach, #eea880) !important;
+}
+
+[data-selector-element-id='kNoByCq4PhC6XRpb6'] p,
+[data-selector-element-id='kNoByCq4PhC6XRpb6'] p em {
+  color: var(--stone, #839794) !important;
 }
 
 label,
