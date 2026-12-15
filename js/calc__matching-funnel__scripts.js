@@ -1,8 +1,9 @@
 /**
  * File: js/calc__matching-funnel__scripts.js
- * Version: v5.4
+ * Version: v5.5
  * Date: 2026-12-15
  * Changelog:
+ * - Replaced literal trailing chevron character on the NEXT button ([data-selector-element-id="4QrXupMkZZFqbNLLA"]) with the native Material Symbols arrow_forward_ios icon.
  * - Enforced inline italic styling on the results profile prompt ([data-selector-element-id="2aG7NrmPhmZzoCJN5"] p) so injected ConvertCalculator styles cannot override it.
  * - Optimized fixFixedFooterContainment to eliminate forced layout recalculation thrashing.
  * - Removed intrusive ancestor z-index/overflow mutations while preserving viewport containment resets.
@@ -241,6 +242,26 @@
     }
   };
 
+  const formatNextButtonIcon = () => {
+    const nextBtn = document.querySelector(
+      '[data-selector-element-id="4QrXupMkZZFqbNLLA"] .cc__button',
+    );
+    if (!nextBtn || nextBtn.querySelector('.material-symbols-outlined')) return;
+
+    const labelWrap = nextBtn.firstElementChild || nextBtn;
+    Array.from(labelWrap.childNodes).forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && /[›>]/.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/\s*[›>]\s*$/, '');
+      }
+    });
+
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = 'arrow_forward_ios';
+    labelWrap.appendChild(icon);
+  };
+
   // ==========================================================================
   // 6. INLINE VALIDATION & FORM NAVIGATION INTERCEPTOR
   // ==========================================================================
@@ -286,6 +307,7 @@
       fixFooterNavigationButtons();
       formatTherapistTitles();
       formatResultsPrompt();
+      formatNextButtonIcon();
     });
   };
 
