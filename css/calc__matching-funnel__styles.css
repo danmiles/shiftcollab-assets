@@ -1,8 +1,10 @@
 /*
 File: css/calc__matching-funnel__styles.css
-Version: v6.5
+Version: v6.7
 Date: 2026-12-15
 Changelog:
+- Raised selector specificity on results intro spacing ([data-selector-element-id='9tQhLcKgwz5G3pSdn']) and italic profile prompt ([data-selector-element-id='2aG7NrmPhmZzoCJN5'] p) to override ConvertCalculator injected <style> rules.
+- Added 24px bottom spacing below the final results intro wrapper ([data-selector-element-id='9tQhLcKgwz5G3pSdn']) before the therapist cards.
 - Updated final results screen copy ([data-selector-element-id='R7FDaeuJFScWPyTmD'], [data-selector-element-id='aCiDFTxdv7FYSviEq'], [data-selector-element-id='2aG7NrmPhmZzoCJN5'], [data-selector-element-id='AgSX247wcR6xXvgfP']) with Ivy/Stone colors and italic styling, preserving white text on #adhd-clinic_form.
 - Updated "What's most important to you in a therapist?" copy ([data-selector-element-id='7mckLQWDmEzZMB3Ls']): main paragraph to Ivy (--ivy-title-color, #16434a) and italicized note to Stone (--stone, #839794).
 - Changed "Select 3-5 specific challenges..." subtitle ([data-selector-element-id='kNoByCq4PhC6XRpb6']) from Peach to Stone (--stone, #839794).
@@ -776,16 +778,34 @@ h4.cc__range-question-value {
 }
 
 /* Results screen intro & footer copy colors and italics */
+.calculator [data-selector-element-id='R7FDaeuJFScWPyTmD'] p,
+.calculator [data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text,
+.calculator [data-selector-element-id='AgSX247wcR6xXvgfP'] p,
 [data-selector-element-id='R7FDaeuJFScWPyTmD'] p,
 [data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text,
 [data-selector-element-id='AgSX247wcR6xXvgfP'] p {
   color: var(--ivy-title-color, #16434a) !important;
 }
 
+.calculator .form_final-section [data-selector-element-id='9tQhLcKgwz5G3pSdn'],
+.calculator [data-selector-element-id='9tQhLcKgwz5G3pSdn'],
+[data-selector-element-id='9tQhLcKgwz5G3pSdn'] {
+  margin-bottom: 24px !important;
+}
+
+.calculator
+  .form_final-section
+  [data-selector-element-id='2aG7NrmPhmZzoCJN5']
+  .cc__text-element
+  p,
+.calculator [data-selector-element-id='2aG7NrmPhmZzoCJN5'] p,
+[data-selector-element-id='2aG7NrmPhmZzoCJN5'] .cc__text-element,
 [data-selector-element-id='2aG7NrmPhmZzoCJN5'] p {
+  font-family: 'Poppins', sans-serif !important;
   font-style: italic !important;
 }
 
+.calculator [data-selector-element-id='AgSX247wcR6xXvgfP'] p em,
 [data-selector-element-id='AgSX247wcR6xXvgfP'] p em {
   color: var(--stone, #839794) !important;
 }

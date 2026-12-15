@@ -1,8 +1,9 @@
 /**
  * File: js/calc__matching-funnel__scripts.js
- * Version: v5.3
- * Date: 2026-11-04
+ * Version: v5.4
+ * Date: 2026-12-15
  * Changelog:
+ * - Enforced inline italic styling on the results profile prompt ([data-selector-element-id="2aG7NrmPhmZzoCJN5"] p) so injected ConvertCalculator styles cannot override it.
  * - Optimized fixFixedFooterContainment to eliminate forced layout recalculation thrashing.
  * - Removed intrusive ancestor z-index/overflow mutations while preserving viewport containment resets.
  * - Maintained required contact validation, telemetry bridge, and Make.com webhook dispatch.
@@ -231,6 +232,15 @@
     });
   };
 
+  const formatResultsPrompt = () => {
+    const promptParagraph = document.querySelector(
+      '[data-selector-element-id="2aG7NrmPhmZzoCJN5"] p',
+    );
+    if (promptParagraph && promptParagraph.style.fontStyle !== 'italic') {
+      promptParagraph.style.setProperty('font-style', 'italic', 'important');
+    }
+  };
+
   // ==========================================================================
   // 6. INLINE VALIDATION & FORM NAVIGATION INTERCEPTOR
   // ==========================================================================
@@ -275,6 +285,7 @@
       formatContactFieldLabels();
       fixFooterNavigationButtons();
       formatTherapistTitles();
+      formatResultsPrompt();
     });
   };
 
