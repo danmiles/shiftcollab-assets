@@ -1,8 +1,10 @@
 /*
 File: css/calc__matching-funnel__styles.css
-Version: v6.7
-Date: 2026-12-15
+Version: v6.8
+Date: 2026-12-16
 Changelog:
+- Swapped final results colors per marketing feedback: recommended topics ([data-selector-element-id='aCiDFTxdv7FYSviEq']) to Stone (--stone, #839794) and italicized profile prompt ([data-selector-element-id='2aG7NrmPhmZzoCJN5']) to Ivy (--ivy-title-color, #16434a).
+- Aligned hover state on secondary therapist card buttons ("Book a Free Meet & Greet" and "Learn More") to Peach (--peach, #eea880) with Ivy text (#16434a) to mirror the primary Peach button.
 - Raised selector specificity on results intro spacing ([data-selector-element-id='9tQhLcKgwz5G3pSdn']) and italic profile prompt ([data-selector-element-id='2aG7NrmPhmZzoCJN5'] p) to override ConvertCalculator injected <style> rules.
 - Added 24px bottom spacing below the final results intro wrapper ([data-selector-element-id='9tQhLcKgwz5G3pSdn']) before the therapist cards.
 - Updated final results screen copy ([data-selector-element-id='R7FDaeuJFScWPyTmD'], [data-selector-element-id='aCiDFTxdv7FYSviEq'], [data-selector-element-id='2aG7NrmPhmZzoCJN5'], [data-selector-element-id='AgSX247wcR6xXvgfP']) with Ivy/Stone colors and italic styling, preserving white text on #adhd-clinic_form.
@@ -779,12 +781,15 @@ h4.cc__range-question-value {
 
 /* Results screen intro & footer copy colors and italics */
 .calculator [data-selector-element-id='R7FDaeuJFScWPyTmD'] p,
-.calculator [data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text,
 .calculator [data-selector-element-id='AgSX247wcR6xXvgfP'] p,
 [data-selector-element-id='R7FDaeuJFScWPyTmD'] p,
-[data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text,
 [data-selector-element-id='AgSX247wcR6xXvgfP'] p {
   color: var(--ivy-title-color, #16434a) !important;
+}
+
+.calculator [data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text,
+[data-selector-element-id='aCiDFTxdv7FYSviEq'] .cc__formula-result-text {
+  color: var(--stone, #839794) !important;
 }
 
 .calculator .form_final-section [data-selector-element-id='9tQhLcKgwz5G3pSdn'],
@@ -803,6 +808,7 @@ h4.cc__range-question-value {
 [data-selector-element-id='2aG7NrmPhmZzoCJN5'] p {
   font-family: 'Poppins', sans-serif !important;
   font-style: italic !important;
+  color: var(--ivy-title-color, #16434a) !important;
 }
 
 .calculator [data-selector-element-id='AgSX247wcR6xXvgfP'] p em,
@@ -890,10 +896,10 @@ h4.cc__range-question-value {
 .form_final-btn-group
   .cc__button-element-wrapper:not(:first-child)
   .cc__button:hover {
-  background-color: var(--light-ivy, #2f5b63) !important;
-  color: var(--pure-white, #ffffff) !important;
+  background-color: var(--peach, #eea880) !important;
+  color: var(--ivy-title-color, #16434a) !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(22, 67, 74, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(238, 168, 128, 0.35) !important;
 }
 
 /* ==========================================================================
